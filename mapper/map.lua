@@ -174,7 +174,7 @@ function get_next_room_from_dirs(room_id, dir, spe, is_team_follow)
     if not new_id and is_team_follow then
         follow_dict = amap.db:separate_follow_links(room_id)
         for k, v in pairs(follow_dict) do
-            if string.find(spe, k) then
+            if string.find(spe, k, 1, true) then
                 -- found, get room_id from it
                 local normal_exit = all_exits[amap.short_to_long[v]]
                 local special_exit = all_special_exits[v]
